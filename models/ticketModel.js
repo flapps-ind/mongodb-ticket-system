@@ -1,45 +1,23 @@
 const Ticket = require('../schemas/ticketSchema')
 
 const createTicket = async (title)=>{
-    try{
-        const ticket = await Ticket.create({
-            title
-        })
-        return ticket
-    }catch(err){
-        throw err
-    }
+    return await Ticket.create({ title })
 }
 
 const getAllTickets = async() =>{
-    try{
-        return await Ticket.find()
-    } catch(err){
-        throw err
-    }
+    return await Ticket.find()
 }
 
 const updateTicket = async(id) => {
-    try{
-        const updatedTicket = await Ticket.findByIdAndUpdate(
-            id, 
-            { completed: true },
-            { new: true }
-
-        )
-        return updatedTicket
-    } catch(err){
-        throw err
-    }
+    return await Ticket.findByIdAndUpdate(
+        id,
+        {completed: true},
+        { new: true, runValidators: true}
+    )
 }
 
 const deleteTicket = async(id) => {
-    try{
-        const deletedTicket = await Ticket.findByIdAndDelete(id)
-        return deletedTicket
-    } catch(err){
-        throw err
-    }
+    return await Ticket.findByIdAndDelete(id)
 }
 
 module.exports = {

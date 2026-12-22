@@ -1,38 +1,54 @@
 const ticketModel = require('../models/ticketModel')
 
-const createTicket = async (req, res) =>{
-    console.log("The request body is: ", req.body)
-    const {title} = req.body
-    if(!title){
-        res.status(400)
-    }
-    const ticket = await ticketModel.createTicket(title)
-    res.status(201).json({ticket})
-}
-
-const getAllTickets = async (req, res) =>{
-    const tickets = await ticketModel.getAllTickets()
-    if(tickets){
-        res.status(200).json({tickets})
-    }else{
-        res.status(200).json({message: "No tickets found"})
+const createTicket = async (req, res, next) =>{
+    try{
+        const {title} = req.body
+        if(!title || !title.trim()){
+            res.status(400).json({
+                message: "Title is required"
+            })
+        }
+        const ticket = await ticketModel.createTicket(title)
+        res.status(201).json({ticket})
+    }catch(err){
+        next(err)
     }
 }
 
-const updateTicket = async(req, res) =>{
-    const {id , completed} = req.body
-    if(!id || !completed) {
-        res.status(400).json({message: "Enter ID and completed info"})
+const getAllTickets = async (req, res, next) =>{
+    try{
+        const tickets = await ticketModel.getAllTickets()
+        res.status(200).json({ tickets })
+    }catch(err){
+        next(err)
     }
-    const updatedTicket = await ticketModel.updateTicket(id) 
-    res.status(201).json({updatedTicket})
 }
 
-const deleteTicket = async(req, res) =>{
-    const { id } = req.body
-    if(!id) return res.status(400).json({ message: "Enter ID"})
-    const deletedTicket = await ticketModel.deleteTicket(id)
-    res.status(200).json({deletedTicket})
+const updateTicket = async(req, res, next) =>{
+    try{
+        const {id} = req.body
+        if(!id) {
+            res.status(400).json({message: "Enter ID"})
+        }
+        const updatedTicket = await ticketModel.updateTicket(id) 
+        if(!updatedTicket) return res.status(404).json({message: "ticket not found"})
+        res.status(200).json({updatedTicket})
+    }catch(err){
+        next(err)
+    }
+}
+
+const deleteTicket = async(req, res, next) =>{
+    try{
+        const { id } = req.body
+        if(!id) return res.status(400).json({ message: "Enter ID"})
+        const deletedTicket = await ticketModel.deleteTicket(id)
+        if(!deletedTicket) return res.status(404).json({message: "Ticket not found"})
+        res.status(200).json({deletedTicket})
+    }catch(err){
+        next(err)
+    }
+    
 }
 
 module.exports = {
