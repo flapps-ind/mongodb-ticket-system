@@ -3,12 +3,12 @@ const ticketModel = require('../models/ticketModel')
 const createTicket = async (req, res, next) =>{
     try{
         const {title} = req.body
-        if(!title || !title.trim()){
-            res.status(400).json({
+        if(typeof title!== 'string' || !title.trim()){
+            return res.status(400).json({
                 message: "Title is required"
             })
         }
-        const ticket = await ticketModel.createTicket(title)
+        const ticket = await ticketModel.createTicket(title.trim())
         res.status(201).json({ticket})
     }catch(err){
         next(err)
@@ -24,16 +24,30 @@ const getAllTickets = async (req, res, next) =>{
     }
 }
 
-const updateTicket = async(req, res, next) =>{
-    try{
-        const {id} = req.body
-        if(!id) {
-            res.status(400).json({message: "Enter ID"})
+const updateTicket = async(req, res, next) => {
+    try {
+        const { id, completed } = req.body
+
+        if (!id || typeof completed !== 'boolean') {
+            return res.status(400).json({
+                message: "Enter a valid ID and completed status"
+            })
         }
-        const updatedTicket = await ticketModel.updateTicket(id) 
-        if(!updatedTicket) return res.status(404).json({message: "ticket not found"})
-        res.status(200).json({updatedTicket})
-    }catch(err){
+
+        const updatedTicket = await ticketModel.updateTicket(
+            id,
+            completed
+        )
+
+        if (!updatedTicket) {
+            return res.status(404).json({
+                message: "Ticket not found"
+            })
+        }
+
+        res.status(200).json({ updatedTicket })
+
+    } catch(err) {
         next(err)
     }
 }

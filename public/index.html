@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Ticket Manager</h1>
+        <p class="subtitle">Keep track of what you need to do.</p>
+
+        <form id="ticket-form">
+            <input
+                type="text"
+                id="ticket-input"
+                placeholder="Enter a new task..."
+                autocomplete="off"
+            >
+            <button type="submit">Add Ticket</button>
+        </form>
+
+        <p id="message"></p>
+
+        <ul id="ticket-list"></ul>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -8,11 +8,11 @@ const getAllTickets = async() =>{
     return await Ticket.find()
 }
 
-const updateTicket = async(id) => {
+const updateTicket = async(id, completed) => {
     return await Ticket.findByIdAndUpdate(
         id,
-        {completed: true},
-        { new: true, runValidators: true}
+        { completed },
+        { new: true, runValidators: true }
     )
 }
 
